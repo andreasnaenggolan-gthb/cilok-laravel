@@ -12,7 +12,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::updateOrCreate(
+        User::firstOrCreate(
             ['email' => 'admin@cilok.test'],
             [
                 'name' => 'Admin Cilok',
@@ -23,7 +23,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        User::updateOrCreate(
+        User::firstOrCreate(
             ['email' => 'konsumen@cilok.test'],
             [
                 'name' => 'Budi Konsumen',
@@ -44,7 +44,7 @@ class DatabaseSeeder extends Seeder
             'max_packs' => 5,
         ]);
 
-        Product::updateOrCreate(
+        Product::firstOrCreate(
             ['slug' => 'cilok-ayam'],
             [
                 'name' => 'Cilok Rasa Ayam',
@@ -57,7 +57,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        Product::updateOrCreate(
+        Product::firstOrCreate(
             ['slug' => 'cilok-sapi'],
             [
                 'name' => 'Cilok Rasa Sapi',

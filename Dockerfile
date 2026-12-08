@@ -24,7 +24,7 @@ RUN mkdir -p database \
     && touch database/database.sqlite \
     && chmod -R 775 storage bootstrap/cache database
 
-EXPOSE 10000
+EXPOSE 8080
 
 # Jalankan migrasi otomatis lalu jalankan server Laravel pada port Render
-CMD php artisan migrate --force && php artisan config:cache && php artisan route:cache && php artisan view:cache && php -S 0.0.0.0:${PORT:-10000} -t public
+CMD php artisan migrate --force && php artisan db:seed --force && (php artisan storage:link --force || true) && php artisan config:cache && php artisan route:cache && php artisan view:cache && php -S 0.0.0.0:${PORT:-8080} -t public
