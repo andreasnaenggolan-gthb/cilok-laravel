@@ -5,26 +5,50 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>{{ config('app.name', 'Cilok UMKM') }}</title>
 
-        <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800&display=swap" rel="stylesheet" />
 
-        <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
+        @php
+            $setting = \App\Models\StoreSetting::current();
+            $open = $setting->open_time ?? '06:00';
+            $close = $setting->close_time ?? '21:00';
+        @endphp
+        <div class="min-h-screen lg:grid lg:grid-cols-2 bg-amber-50">
+            {{-- Panel kiri: foto & tagline --}}
+            <aside class="relative hidden lg:flex flex-col justify-between p-12 text-white overflow-hidden"
+                   style="background-image: linear-gradient(to top, rgba(124,29,6,.92), rgba(194,65,12,.45)), url('{{ asset('images/cilok-bg.jpg') }}'); background-size: cover; background-position: center;">
+                <a href="/" class="flex items-center gap-3">
+                    <x-cilok-badge class="w-12 h-12" />
+                    <span class="text-2xl font-extrabold tracking-tight">Cilok UMKM</span>
                 </a>
-            </div>
+                <div>
+                    <h2 class="text-4xl font-extrabold leading-tight">Cilok bumbu kacang,<br>hangat &amp; bikin nagih.</h2>
+                    <p class="mt-4 text-lg text-amber-100 max-w-md">Dibuat segar setiap hari oleh UMKM lokal, disajikan dengan saus kacang gurih pedas.</p>
+                    <p class="mt-6 inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur px-4 py-2 text-sm font-semibold">
+                        <span aria-hidden="true">🕒</span> Buka setiap hari {{ $open }} – {{ $close }} WIB
+                    </p>
+                </div>
+            </aside>
 
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
-                {{ $slot }}
-            </div>
+            {{-- Panel kanan: form --}}
+            <main class="flex flex-col items-center justify-center px-6 py-10">
+                <a href="/" class="lg:hidden flex flex-col items-center gap-2 mb-6">
+                    <x-cilok-badge class="w-16 h-16" />
+                    <span class="text-xl font-extrabold text-red-700">Cilok UMKM</span>
+                    <span class="text-xs text-gray-600">Buka {{ $open }} – {{ $close }} WIB</span>
+                </a>
+
+                <div class="w-full max-w-md bg-white rounded-2xl shadow-xl ring-1 ring-orange-100 px-8 py-8">
+                    {{ $slot }}
+                </div>
+
+                <a href="/" class="mt-6 text-sm font-medium text-orange-700 hover:text-red-700">&larr; Kembali ke halaman toko</a>
+            </main>
         </div>
     </body>
 </html>
