@@ -1,4 +1,4 @@
-<svg {{ $attributes }} viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cilok UMKM">
+<svg width="48" height="48" style="width:48px;height:48px;flex-shrink:0" {{ $attributes }} viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cilok UMKM">
     <defs>
         <linearGradient id="ckg" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stop-color="#f59e0b"/>
